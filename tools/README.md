@@ -28,6 +28,7 @@ emulators can be compared at their own defaults.
 | Script | Use |
 |---|---|
 | `pairsum.py` | Two cores in the same batches: mean frame time per state, the ratio, whether the pictures match. |
+| `coresum.py` | Any number of cores in the same batches: each core's rep means and the speedup over a base core. |
 | `rfx.py` | Any columns of `<batch prefix>:<core>`, from different gates: per state means and median ratios. |
 | `xcmp.py` | One core in two gates, mode by mode. |
 | `perfdoc.py` | A Markdown comparison of several builds from a spec file (see `settings/compare-example.json`). |
@@ -43,4 +44,5 @@ These read files that the measuring patches of esporga-azahar write next to the 
 | `z0sum.py` | GPU stats lines (`AZAHAR_GPU_STATS`) | Guest waits, GPU thread busy and idle time per frame. |
 | `gtrace.py` | `trace.txt` (`p_d_gtrace`) | Hand-offs between the emulated CPU and the GPU thread. |
 | `schedsum.py` | `trace.txt` (`p_d_gtrace`) | Run time and run queue wait of each thread. |
+| `spinwin.py` | `[spinwin]` log lines (`p_d_spinlog`) | Per run, the GPU queue's spin windows and the ones that stopped the spin. |
 | `wprof.py`, `wagg2.py` | `wprof.txt` (`p_h_wprof`) | Where every thread spent the wall time of slow frames. Needs the core with symbols and `llvm-symbolizer` (`LLVM_BIN`). |
