@@ -58,6 +58,8 @@ Logs go to `$ESPORGA_HOME/logs`. Set `CLOUDFLARED` if cloudflared is not on `PAT
    ```
    set -a; . /etc/esporga/esporga.env; set +a
    python3 /opt/esporga/server/esporga.py devices
-   python3 /opt/esporga/server/esporga.py approve K7PX2M --name thor
+   python3 /opt/esporga/server/esporga.py approve K7PX2M --name thor --send-roms
    ```
+   `--send-roms` lets the server upload ROMs from `ESPORGA_ROMS` to this device when it lacks them. Leave it out for a
+   device that must only use its own copies. Change it later with `device thor --send-roms on|off`.
 3. The agent picks up its token on its next contact and starts polling for jobs.
