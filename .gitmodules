@@ -1,0 +1,12 @@
+[submodule "server"]
+	path = server
+	url = https://github.com/onnie81/esporga-server.git
+[submodule "runner"]
+	path = runner
+	url = https://github.com/onnie81/esporga-runner.git
+[submodule "agents"]
+	path = agents
+	url = https://github.com/onnie81/esporga-agents.git
+[submodule "azahar"]
+	path = azahar
+	url = https://github.com/onnie81/esporga-azahar.git

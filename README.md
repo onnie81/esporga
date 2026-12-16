@@ -60,6 +60,8 @@ tools/pairsum.py g1-off- base patched
 
 `docs/architecture.md` describes the jobs, the results and how the tools measure.
 
+`tests/smoke.sh` runs the tools against a local server and the server's test agent.
+
 ## License
 
 MIT, for this repository and the four others. A core built with the patches in `azahar/` is still Azahar and stays
