@@ -22,7 +22,7 @@ This repository ties the others together as submodules.
 | `server/` | [esporga-server](https://github.com/onnie81/esporga-server) | Job server and command line. Python, standard library, SQLite. |
 | `runner/` | [esporga-runner](https://github.com/onnie81/esporga-runner) | Headless libretro host that runs one job and logs frame times and screenshots. C++, for Android, Linux and Windows. |
 | `agents/` | [esporga-agents](https://github.com/onnie81/esporga-agents) | What runs on the devices: an Android app, a Linux and Windows agent, a SpruceOS package for TrimUI handhelds. |
-| `azahar/` | [esporga-azahar](https://github.com/onnie81/esporga-azahar) | Harness patches for the Azahar libretro core, core build scripts, and the pipeline that makes goldens. |
+| `azahar/` | [esporga-azahar](https://github.com/onnie81/esporga-azahar) | Harness patches for the Azahar libretro core, core build scripts, the pipeline that makes goldens, and the regression harness that follows Azahar releases and master, with its results website. |
 | `tools/` | here | Scripts to submit gates and read results. |
 | `settings/` | here | Environment sets for runs. |
 | `infra/` | here | Running the server behind a Cloudflare tunnel. |
