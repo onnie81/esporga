@@ -35,6 +35,7 @@ emulators can be compared at their own defaults.
 | `perfdoc.py` | A Markdown comparison of several builds from a spec file (see `settings/compare-example.json`, and `settings/thor-performance.json` for the one in thor-master-gt), with the screenshots that differ from the reference build's drawn in a folder beside it. |
 | `shotdiff.py` | How the screenshots of runs differ from a reference run's: share of pixels and PSNR, and a picture of both with where they differ. |
 | `repvar.py` | How many different pictures the runs of each core give for the same state. |
+| `gpuclock.py` | Per run, the frame time against the GPU clock and busy share from the telemetry, then per gate and core. A core that gives the GPU less work can get a lower clock from the governor, and a state that waits on the GPU then runs slower. |
 | `inv.py` | What has run on a device, by core and settings. |
 
 ## Profiles and traces
@@ -48,4 +49,5 @@ These read files that the measuring patches of esporga-azahar write next to the 
 | `schedsum.py` | `trace.txt` (`p_d_gtrace`) | Run time and run queue wait of each thread. |
 | `spinwin.py` | `[spinwin]` log lines (`p_d_spinlog`) | Per run, the GPU queue's spin windows and the ones that stopped the spin. |
 | `vsdump.py` | `[vsdump]` log lines (`p_d_vsdump`) | The vertex programs of a batch as files, for studying the shader generator offline. |
+| `vsstat/vsstat.sh`, `vsstat/vsstat_cmp.py` | GLSL vertex shaders | Turnip's compiler statistics of each vertex shader and its binning pass shader (instructions, registers, waves), compiled on the host with a Mesa build on the noop DRM shim; `vsstat_cmp.py` compares two variants of each shader. |
 | `wprof.py`, `wagg2.py` | `wprof.txt` (`p_h_wprof`) | Where every thread spent the wall time of slow frames. Needs the core with symbols and `llvm-symbolizer` (`LLVM_BIN`). |
