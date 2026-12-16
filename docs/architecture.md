@@ -5,13 +5,15 @@
 ```
  submit scripts ──> server (127.0.0.1) <── cloudflared tunnel <── agents on devices ──> runner + core
                       │                                                │
-                      └── data/: esporga.db, results/<job>/            └── own ROM folder, cached cores and states
+                      └── data/: esporga.db, results/<job>/            └── ROM folder, cached cores and states
 ```
 
-- The server keeps a queue of jobs in SQLite and hands them to devices that poll for them. It never sends ROMs.
+- The server keeps a queue of jobs in SQLite and hands them to devices that poll for them.
 - An agent enrolls once with a code that the server owner approves, then polls with its token. For each job it
-  downloads what it does not have (core, save state, driver), finds the ROM in its own ROM folder, starts the runner
-  and uploads the results.
+  downloads what it does not have (core, save state, driver), starts the runner and uploads the results.
+- ROMs come from the server's ROM folder. A device uses its own copy when it has one. The operator decides per
+  registered device whether the server may send it ROMs; for those devices the server uploads a missing ROM into the
+  folder chosen at install, and can also send a device a list of ROMs ahead of the jobs that need them.
 - The runner is a headless libretro frontend. It loads the core and the game, loads the save state at a fixed
   frame, plays the frames the job asks for, logs the time of every frame and saves the screenshots asked for.
 

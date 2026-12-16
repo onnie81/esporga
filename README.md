@@ -36,8 +36,9 @@ git clone --recursive https://github.com/onnie81/esporga
 
 - A Linux machine for the server, with Python 3.11 or later and a Cloudflare tunnel. The server listens on 127.0.0.1
   only.
-- Your own dumps of the games, on each device, in a folder you choose. Esporga never copies ROMs between machines:
-  a job names its ROM and the agent finds it in its own folder.
+- Your own dumps of the games, in the server's ROM folder. A job names its ROM; a device that has its own copy uses
+  it. For each registered device the operator decides whether the server may send it ROMs: if so, the server uploads
+  a ROM the device lacks into the folder chosen at install; if not, the device must already have it.
 - Goldens: the save states and reference pictures to test with. None are included. You make them from your own
   dumps with the pipeline in `azahar/`.
 
