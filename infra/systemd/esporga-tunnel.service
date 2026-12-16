@@ -1,0 +1,16 @@
+# Copyright © 2026 Danele Murua
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=Cloudflare tunnel to the Esporga server
+After=network-online.target esporga-server.service
+Wants=network-online.target
+
+[Service]
+User=esporga
+EnvironmentFile=/etc/esporga/tunnel.env
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate --protocol http2 run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

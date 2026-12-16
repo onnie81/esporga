@@ -1,0 +1,21 @@
+{
+  "title": "Thor performance: master, RF and thor-master-gt",
+  "batch": "cmp2",
+  "intro": [
+    "| Build | Commit |",
+    "|---|---|",
+    "| master | azahar-emu/azahar 6d60f10 |",
+    "| RF | b36570a |",
+    "| thor-master-gt | 2c1570e |",
+    "",
+    "Each state is loaded from a save state and run for 450 frames; the mean is over frames 61 to 450 and over 3 runs."
+  ],
+  "columns": [
+    {"label": "master", "core": "a-b6m", "mode": "off"},
+    {"label": "RF", "core": "a-rfon-b36570a", "mode": "off"},
+    {"label": "thor-master-gt, GPU thread off", "short": "gt off", "core": "a-tm36", "mode": "off"},
+    {"label": "thor-master-gt, one frame ahead", "short": "gt 1 ahead", "core": "a-tm36", "mode": "a1"}
+  ],
+  "against": [0, 1],
+  "pictures_against": 0
+}
