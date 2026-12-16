@@ -1,0 +1,72 @@
+{
+  "title": "Thor performance: master, RF and thor-master-gt",
+  "batch": "cmp2",
+  "images": "thor-performance",
+  "intro": [
+    "| Build | Commit |",
+    "|---|---|",
+    "| master | 6d60f10, plus the two fixes it needs to run these states: loading save states from before the HLE DSP changes, and defining medp in Vulkan fragment shaders (#2890 crash) |",
+    "| RF | b36570a |",
+    "| thor-master-gt | 2c1570e (release thor-gt-2c1570e) |",
+    "",
+    "Thor, Turnip v27.0.0-R3. Each state is loaded from a save state and run for 450 frames; the mean is over frames 61 to 450 and over 3 runs. The emulated clock is fixed and the cores run on CPUs 3 to 7. The harness sets nothing else, so every build runs at its own default settings. thor-master-gt is measured with the GPU thread off and one frame ahead."
+  ],
+  "columns": [
+    {
+      "label": "master",
+      "core": "a-b6m",
+      "mode": "off"
+    },
+    {
+      "label": "RF",
+      "core": "a-rfon-b36570a",
+      "mode": "off"
+    },
+    {
+      "label": "thor-master-gt, GPU thread off",
+      "short": "gt off",
+      "crash_label": "thor-master-gt off",
+      "core": "a-tm36",
+      "mode": "off"
+    },
+    {
+      "label": "thor-master-gt, one frame ahead",
+      "short": "gt 1 ahead",
+      "crash_label": "thor-master-gt one ahead",
+      "core": "a-tm36",
+      "mode": "a1"
+    }
+  ],
+  "against": [
+    0,
+    {
+      "ref": 1,
+      "without": [
+        0
+      ]
+    }
+  ],
+  "pictures_against": 0,
+  "shots": "the screenshots at frames 40 and 420",
+  "earlier": [
+    {
+      "title": "Earlier run: master and RF at 3x resolution",
+      "batch": "rft61",
+      "images": "3x",
+      "text": "{date}, master at 11eceda, both builds at resolution factor 3. RF against master: median {median:.2f}x over {states} states.",
+      "pictures_text": "Pictures as above, drawn at a third of their size.",
+      "columns": [
+        {
+          "label": "master",
+          "core": "a-base-11eceda",
+          "mode": "*"
+        },
+        {
+          "label": "RF",
+          "core": "a-rfon-b36570a",
+          "mode": "*"
+        }
+      ]
+    }
+  ]
+}

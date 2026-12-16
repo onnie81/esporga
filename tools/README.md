@@ -32,7 +32,8 @@ emulators can be compared at their own defaults.
 | `rfx.py` | Any columns of `<batch prefix>:<core>`, from different gates: per state means and median ratios. |
 | `xcmp.py` | One core in two gates, mode by mode. |
 | `xshots.py` | One core in one gate against another core in another gate: per state means, the ratio, whether the pictures match. |
-| `perfdoc.py` | A Markdown comparison of several builds from a spec file (see `settings/compare-example.json`). |
+| `perfdoc.py` | A Markdown comparison of several builds from a spec file (see `settings/compare-example.json`, and `settings/thor-performance.json` for the one in thor-master-gt), with the screenshots that differ from the reference build's drawn in a folder beside it. |
+| `shotdiff.py` | How the screenshots of runs differ from a reference run's: share of pixels and PSNR, and a picture of both with where they differ. |
 | `repvar.py` | How many different pictures the runs of each core give for the same state. |
 | `inv.py` | What has run on a device, by core and settings. |
 
